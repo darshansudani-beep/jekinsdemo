@@ -1,0 +1,38 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Clone') {
+            steps {
+                git 'https://github.com/darshansudani-beep/jekinsdemo.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building application...'
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Verifying files...'
+
+                bat '''
+                if exist index.html (
+                    echo index.html exists!
+                ) else (
+                    echo index.html missing!
+                    exit 1
+                )
+                '''
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application...'
+                echo 'HTML site is ready.'
+            }
+        }
+    }
+}
